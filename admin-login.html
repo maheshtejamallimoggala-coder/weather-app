@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin sign in | SkyCast</title>
+    <meta name="description" content="Sign in to the SkyCast administration dashboard." />
+    <link rel="stylesheet" href="css/auth.css" />
+  </head>
+  <body data-auth-role="admin">
+    <div class="auth-shell">
+      <header class="auth-nav">
+        <a class="auth-brand" href="index.html" aria-label="Return to SkyCast home">
+          <span class="auth-brand-mark" aria-hidden="true">◒</span>
+          <span class="auth-brand-name">SkyCast</span>
+        </a>
+        <a class="auth-back" href="login.html">User sign in</a>
+      </header>
+
+      <main class="auth-main">
+        <div class="auth-layout">
+          <section class="auth-intro" aria-labelledby="login-page-title">
+            <span class="auth-kicker">SkyCast control room</span>
+            <h1 class="auth-title" id="login-page-title">A clearer view of the forecast.</h1>
+            <p class="auth-copy">Sign in to review service activity, manage featured locations, and keep the SkyCast experience ready for every sky.</p>
+          </section>
+
+          <section class="auth-card" aria-labelledby="login-title">
+            <h1 id="login-title">Admin sign in</h1>
+            <p class="auth-card-intro">Use your administrator account to continue.</p>
+            <form id="loginForm" novalidate>
+              <div class="field">
+                <label for="email">Email address</label>
+                <input id="email" name="email" type="email" autocomplete="username" placeholder="admin@skycast.app" required />
+              </div>
+              <div class="field">
+                <label for="password">Password</label>
+                <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required />
+              </div>
+              <p class="auth-error" id="loginError" role="alert" hidden></p>
+              <button class="auth-submit" type="submit">Sign in to admin</button>
+            </form>
+            <p class="demo-note">Demo account: <strong>admin@skycast.app</strong> / <strong>skycast2026</strong></p>
+          </section>
+        </div>
+      </main>
+
+      <footer class="auth-footer">SkyCast administration · Local demo session</footer>
+    </div>
+    <script src="js/auth.js"></script>
+  </body>
+</html>

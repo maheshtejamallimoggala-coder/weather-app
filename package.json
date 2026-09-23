@@ -1,0 +1,62 @@
+{
+  "name": "skycast",
+  "version": "1.0.0",
+  "description": "SkyCast — Your Weather. Your World. A premium, cross-platform weather dashboard.",
+  "main": "electron/main.js",
+  "author": "SkyCast",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "dev": "electron .",
+    "start": "electron .",
+    "build:windows": "electron-builder --win",
+    "build:mac": "electron-builder --mac",
+    "build:linux": "electron-builder --linux",
+    "cap:add:android": "npx cap add android",
+    "cap:add:ios": "npx cap add ios",
+    "cap:sync": "npx cap sync",
+    "cap:open:android": "npx cap open android",
+    "cap:open:ios": "npx cap open ios"
+  },
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.0.0",
+    "@capacitor/core": "^6.0.0",
+    "@capacitor/geolocation": "^6.0.0",
+    "@capacitor/ios": "^6.0.0"
+  },
+  "build": {
+    "appId": "com.skycast.app",
+    "productName": "SkyCast",
+    "files": [
+      "index.html",
+      "login.html",
+      "admin-login.html",
+      "admin.html",
+      "css/**/*",
+      "js/**/*",
+      "assets/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "target": ["nsis"],
+      "icon": "assets/icons/app-icon.png"
+    },
+    "mac": {
+      "target": ["dmg"],
+      "icon": "assets/icons/app-icon.png",
+      "category": "public.app-category.weather"
+    },
+    "linux": {
+      "target": ["AppImage"],
+      "icon": "assets/icons/app-icon.png"
+    }
+  }
+}

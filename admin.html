@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin dashboard | SkyCast</title>
+    <meta name="description" content="SkyCast administration dashboard." />
+    <link rel="stylesheet" href="css/auth.css" />
+  </head>
+  <body id="adminPage" data-auth-role="admin">
+    <div class="auth-shell">
+      <header class="auth-nav">
+        <a class="auth-brand" href="index.html" aria-label="Return to SkyCast home">
+          <span class="auth-brand-mark" aria-hidden="true">◒</span>
+          <span class="auth-brand-name">SkyCast</span>
+        </a>
+        <button class="logout-button" id="logoutButton" type="button">Sign out</button>
+      </header>
+
+      <main class="auth-main admin-main">
+        <header class="admin-header">
+          <div>
+            <span class="auth-kicker">Administration</span>
+            <h1 class="admin-title">Good morning, <span data-admin-name>Admin</span>.</h1>
+            <p class="admin-welcome">Here is the current pulse of your weather service.</p>
+          </div>
+          <a class="auth-back" href="index.html">Open live weather →</a>
+        </header>
+
+        <section class="admin-grid" aria-label="SkyCast overview">
+          <article class="admin-stat"><div class="admin-stat-label">Active locations</div><div class="admin-stat-value">128</div><div class="admin-stat-note">↑ 8.4% this week</div></article>
+          <article class="admin-stat"><div class="admin-stat-label">Forecast requests</div><div class="admin-stat-value">24.8k</div><div class="admin-stat-note">↑ 12.1% this week</div></article>
+          <article class="admin-stat"><div class="admin-stat-label">API uptime</div><div class="admin-stat-value">99.98%</div><div class="admin-stat-note">Healthy</div></article>
+          <article class="admin-stat"><div class="admin-stat-label">Open alerts</div><div class="admin-stat-value">03</div><div class="admin-stat-note">Needs review</div></article>
+        </section>
+
+        <div class="admin-panels">
+          <section class="admin-panel" aria-labelledby="activity-title">
+            <h2 id="activity-title">Recent location activity</h2>
+            <p class="admin-panel-subtitle">The most requested locations in the last 24 hours.</p>
+            <div class="activity-list">
+              <div class="activity-item"><div><div class="activity-place">London, United Kingdom</div><div class="activity-detail">12,480 requests · 14 min ago</div></div><span class="activity-status">Normal</span></div>
+              <div class="activity-item"><div><div class="activity-place">Tokyo, Japan</div><div class="activity-detail">9,762 requests · 21 min ago</div></div><span class="activity-status">Normal</span></div>
+              <div class="activity-item"><div><div class="activity-place">New York, United States</div><div class="activity-detail">8,119 requests · 28 min ago</div></div><span class="activity-status">Normal</span></div>
+              <div class="activity-item"><div><div class="activity-place">Darjeeling, India</div><div class="activity-detail">4,631 requests · 34 min ago</div></div><span class="activity-status">Normal</span></div>
+            </div>
+          </section>
+
+          <aside class="admin-panel" aria-labelledby="actions-title">
+            <h2 id="actions-title">Quick actions</h2>
+            <p class="admin-panel-subtitle">Common tools for keeping SkyCast current.</p>
+            <div class="admin-actions">
+              <a class="admin-action" href="index.html#about">Review app content <span>→</span></a>
+              <a class="admin-action" href="index.html#map">Check map service <span>→</span></a>
+              <a class="admin-action" href="index.html#forecast">Preview forecast <span>→</span></a>
+            </div>
+          </aside>
+        </div>
+      </main>
+
+      <footer class="auth-footer">SkyCast administration · <span data-admin-name>SkyCast Admin</span></footer>
+    </div>
+    <script src="js/auth.js"></script>
+  </body>
+</html>
