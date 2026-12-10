@@ -1,65 +1,586 @@
+```html
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Admin dashboard | SkyCast</title>
-    <meta name="description" content="SkyCast administration dashboard." />
-    <link rel="stylesheet" href="css/auth.css" />
-  </head>
-  <body id="adminPage" data-auth-role="admin">
-    <div class="auth-shell">
-      <header class="auth-nav">
-        <a class="auth-brand" href="index.html" aria-label="Return to SkyCast home">
-          <span class="auth-brand-mark" aria-hidden="true">◒</span>
-          <span class="auth-brand-name">SkyCast</span>
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Admin Dashboard | SkyCast</title>
+
+  <meta
+    name="description"
+    content="SkyCast administration dashboard."
+  />
+
+  <link rel="stylesheet" href="css/auth.css" />
+</head>
+
+<body id="adminPage" data-auth-role="admin">
+
+  <div class="auth-shell">
+
+    <!-- Navigation -->
+    <header class="auth-nav">
+
+      <a
+        class="auth-brand"
+        href="index.html"
+        aria-label="Return to SkyCast home"
+      >
+        <span class="auth-brand-mark" aria-hidden="true">◒</span>
+        <span class="auth-brand-name">SkyCast</span>
+      </a>
+
+      <button
+        class="logout-button"
+        id="logoutButton"
+        type="button"
+      >
+        Sign out
+      </button>
+
+    </header>
+
+
+    <main class="auth-main admin-main">
+
+      <!-- Dashboard Header -->
+      <header class="admin-header">
+
+        <div>
+
+          <span class="auth-kicker">Administration</span>
+
+          <h1 class="admin-title">
+            Good morning, <span data-admin-name>Admin</span>.
+          </h1>
+
+          <p class="admin-welcome">
+            Here is the current pulse of your weather service.
+          </p>
+
+        </div>
+
+        <a class="auth-back" href="index.html">
+          Open live weather →
         </a>
-        <button class="logout-button" id="logoutButton" type="button">Sign out</button>
+
       </header>
 
-      <main class="auth-main admin-main">
-        <header class="admin-header">
-          <div>
-            <span class="auth-kicker">Administration</span>
-            <h1 class="admin-title">Good morning, <span data-admin-name>Admin</span>.</h1>
-            <p class="admin-welcome">Here is the current pulse of your weather service.</p>
-          </div>
-          <a class="auth-back" href="index.html">Open live weather →</a>
-        </header>
 
-        <section class="admin-grid" aria-label="SkyCast overview">
-          <article class="admin-stat"><div class="admin-stat-label">Active locations</div><div class="admin-stat-value">128</div><div class="admin-stat-note">↑ 8.4% this week</div></article>
-          <article class="admin-stat"><div class="admin-stat-label">Forecast requests</div><div class="admin-stat-value">24.8k</div><div class="admin-stat-note">↑ 12.1% this week</div></article>
-          <article class="admin-stat"><div class="admin-stat-label">API uptime</div><div class="admin-stat-value">99.98%</div><div class="admin-stat-note">Healthy</div></article>
-          <article class="admin-stat"><div class="admin-stat-label">Open alerts</div><div class="admin-stat-value">03</div><div class="admin-stat-note">Needs review</div></article>
+      <!-- Dashboard Statistics -->
+      <section
+        class="admin-panel"
+        aria-labelledby="statistics-title"
+      >
+
+        <h2 id="statistics-title">Dashboard Statistics</h2>
+
+        <p class="admin-panel-subtitle">
+          Overview of SkyCast user activities.
+        </p>
+
+        <div class="admin-grid">
+
+          <article class="admin-stat">
+
+            <div class="admin-stat-label">
+              Total Registered Users
+            </div>
+
+            <div
+              class="admin-stat-value"
+              id="statsTotalUsers"
+            >
+              0
+            </div>
+
+          </article>
+
+
+          <article class="admin-stat">
+
+            <div class="admin-stat-label">
+              Total Logins
+            </div>
+
+            <div
+              class="admin-stat-value"
+              id="statsTotalLogins"
+            >
+              0
+            </div>
+
+          </article>
+
+
+          <article class="admin-stat">
+
+            <div class="admin-stat-label">
+              Total Logouts
+            </div>
+
+            <div
+              class="admin-stat-value"
+              id="statsTotalLogouts"
+            >
+              0
+            </div>
+
+          </article>
+
+
+          <article class="admin-stat">
+
+            <div class="admin-stat-label">
+              Users Deleted
+            </div>
+
+            <div
+              class="admin-stat-value"
+              id="statsDeletedUsers"
+            >
+              0
+            </div>
+
+          </article>
+
+        </div>
+
+      </section>
+
+
+      <!-- User Management -->
+      <section
+        class="admin-panel user-management"
+        aria-labelledby="users-title"
+      >
+
+        <h2 id="users-title">User Management</h2>
+
+        <p class="admin-panel-subtitle">
+          View and manage registered SkyCast users.
+        </p>
+
+        <div class="user-management-header">
+
+          <div class="admin-stat">
+
+            <div class="admin-stat-label">
+              Total Registered Users
+            </div>
+
+            <div
+              class="admin-stat-value"
+              id="totalUsers"
+            >
+              0
+            </div>
+
+          </div>
+
+          <button
+            type="button"
+            id="refreshUsers"
+            class="logout-button"
+          >
+            Refresh Users
+          </button>
+
+        </div>
+
+
+        <input
+          type="search"
+          id="userSearch"
+          placeholder="Search by name or email..."
+          aria-label="Search users"
+        />
+
+
+        <div class="user-table-container">
+
+          <table class="user-table">
+
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Email Address</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+
+            <tbody id="userTableBody">
+
+              <tr>
+                <td colspan="3">Loading users...</td>
+              </tr>
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+      </section>
+
+
+      <!-- Activity Logs -->
+      <section
+        class="admin-panel activity-logs"
+        aria-labelledby="logs-title"
+      >
+
+        <h2 id="logs-title">Activity Logs</h2>
+
+        <p class="admin-panel-subtitle">
+          Monitor recent user login and logout activities.
+        </p>
+
+        <div class="user-management-header">
+
+          <button
+            type="button"
+            id="refreshLogs"
+            class="logout-button"
+          >
+            Refresh Logs
+          </button>
+
+          <button
+            type="button"
+            id="exportLogs"
+            class="logout-button"
+          >
+            Export Logs
+          </button>
+
+        </div>
+
+
+        <div class="user-table-container">
+
+          <table class="user-table">
+
+            <thead>
+              <tr>
+                <th>Activity</th>
+                <th>Email Address</th>
+                <th>Date & Time</th>
+              </tr>
+            </thead>
+
+            <tbody id="activityLogBody">
+
+              <tr>
+                <td colspan="3">Loading activity logs...</td>
+              </tr>
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+      </section>
+
+
+      <!-- Weather Alerts Management -->
+      <section
+        class="admin-panel"
+        aria-labelledby="alerts-title"
+      >
+
+        <h2 id="alerts-title">
+          Weather Alerts Management
+        </h2>
+
+        <p class="admin-panel-subtitle">
+          Create and manage important weather alerts for SkyCast users.
+        </p>
+
+
+        <!-- Create Alert Form -->
+        <form id="alertForm">
+
+          <input
+            type="text"
+            id="alertTitle"
+            placeholder="Enter alert title"
+            maxlength="100"
+            required
+          />
+
+
+          <textarea
+            id="alertDescription"
+            placeholder="Enter alert description"
+            rows="4"
+            maxlength="1000"
+            required
+          ></textarea>
+
+
+          <select id="alertSeverity" required>
+
+            <option value="">
+              Select alert severity
+            </option>
+
+            <option value="Low">Low</option>
+
+            <option value="Medium">Medium</option>
+
+            <option value="High">High</option>
+
+          </select>
+
+
+          <button
+            type="submit"
+            class="logout-button"
+          >
+            Create Alert
+          </button>
+
+        </form>
+
+
+        <!-- Existing Alerts -->
+        <h3>Existing Weather Alerts</h3>
+
+        <div id="weatherAlertsList">
+
+          <p>No weather alerts available.</p>
+
+        </div>
+
+      </section>
+
+
+      <!-- Existing Dashboard Panels -->
+      <div class="admin-panels">
+
+
+        <!-- Recent Location Activity -->
+        <section
+          class="admin-panel"
+          aria-labelledby="location-title"
+        >
+
+          <h2 id="location-title">
+            Recent location activity
+          </h2>
+
+          <p class="admin-panel-subtitle">
+            The most requested locations in the last 24 hours.
+          </p>
+
+
+          <div class="activity-list">
+
+            <div class="activity-item">
+
+              <div>
+
+                <div class="activity-place">
+                  London, United Kingdom
+                </div>
+
+                <div class="activity-detail">
+                  12,480 requests · 14 min ago
+                </div>
+
+              </div>
+
+              <span class="activity-status">
+                Normal
+              </span>
+
+            </div>
+
+
+            <div class="activity-item">
+
+              <div>
+
+                <div class="activity-place">
+                  Tokyo, Japan
+                </div>
+
+                <div class="activity-detail">
+                  9,762 requests · 21 min ago
+                </div>
+
+              </div>
+
+              <span class="activity-status">
+                Normal
+              </span>
+
+            </div>
+
+
+            <div class="activity-item">
+
+              <div>
+
+                <div class="activity-place">
+                  New York, United States
+                </div>
+
+                <div class="activity-detail">
+                  8,119 requests · 28 min ago
+                </div>
+
+              </div>
+
+              <span class="activity-status">
+                Normal
+              </span>
+
+            </div>
+
+
+            <div class="activity-item">
+
+              <div>
+
+                <div class="activity-place">
+                  Darjeeling, India
+                </div>
+
+                <div class="activity-detail">
+                  4,631 requests · 34 min ago
+                </div>
+
+              </div>
+
+              <span class="activity-status">
+                Normal
+              </span>
+
+            </div>
+
+          </div>
+
         </section>
 
-        <div class="admin-panels">
-          <section class="admin-panel" aria-labelledby="activity-title">
-            <h2 id="activity-title">Recent location activity</h2>
-            <p class="admin-panel-subtitle">The most requested locations in the last 24 hours.</p>
-            <div class="activity-list">
-              <div class="activity-item"><div><div class="activity-place">London, United Kingdom</div><div class="activity-detail">12,480 requests · 14 min ago</div></div><span class="activity-status">Normal</span></div>
-              <div class="activity-item"><div><div class="activity-place">Tokyo, Japan</div><div class="activity-detail">9,762 requests · 21 min ago</div></div><span class="activity-status">Normal</span></div>
-              <div class="activity-item"><div><div class="activity-place">New York, United States</div><div class="activity-detail">8,119 requests · 28 min ago</div></div><span class="activity-status">Normal</span></div>
-              <div class="activity-item"><div><div class="activity-place">Darjeeling, India</div><div class="activity-detail">4,631 requests · 34 min ago</div></div><span class="activity-status">Normal</span></div>
-            </div>
-          </section>
 
-          <aside class="admin-panel" aria-labelledby="actions-title">
-            <h2 id="actions-title">Quick actions</h2>
-            <p class="admin-panel-subtitle">Common tools for keeping SkyCast current.</p>
-            <div class="admin-actions">
-              <a class="admin-action" href="index.html#about">Review app content <span>→</span></a>
-              <a class="admin-action" href="index.html#map">Check map service <span>→</span></a>
-              <a class="admin-action" href="index.html#forecast">Preview forecast <span>→</span></a>
-            </div>
-          </aside>
-        </div>
-      </main>
+        <!-- Updated Quick Actions -->
+        <aside
+          class="admin-panel"
+          aria-labelledby="actions-title"
+        >
 
-      <footer class="auth-footer">SkyCast administration · <span data-admin-name>SkyCast Admin</span></footer>
-    </div>
-    <script src="js/auth.js"></script>
-  </body>
+          <h2 id="actions-title">
+            Quick actions
+          </h2>
+
+          <p class="admin-panel-subtitle">
+            Common tools for keeping SkyCast current.
+          </p>
+
+
+          <div class="admin-actions">
+
+            <!-- Manage Users -->
+            <a
+              class="admin-action"
+              href="#users-title"
+            >
+              Manage users <span>→</span>
+            </a>
+
+
+            <!-- Manage Weather Alerts -->
+            <a
+              class="admin-action"
+              href="#alerts-title"
+            >
+              Manage weather alerts <span>→</span>
+            </a>
+
+
+            <!-- View Activity Logs -->
+            <a
+              class="admin-action"
+              href="#logs-title"
+            >
+              View activity logs <span>→</span>
+            </a>
+
+
+            <!-- Export Activity Logs -->
+            <a
+              class="admin-action"
+              href="#logs-title"
+              id="quickExportLogs"
+            >
+              Export activity logs <span>↓</span>
+            </a>
+
+
+            <!-- Open User Dashboard -->
+            <a
+              class="admin-action"
+              href="index.html"
+            >
+              Open user dashboard <span>→</span>
+            </a>
+
+          </div>
+
+        </aside>
+
+      </div>
+
+    </main>
+
+
+    <!-- Footer -->
+    <footer class="auth-footer">
+
+      SkyCast administration ·
+
+      <span data-admin-name>
+        SkyCast Admin
+      </span>
+
+    </footer>
+
+  </div>
+
+
+  <!-- Admin JavaScript -->
+  <script src="js/auth.js"></script>
+
+
+  <!-- Quick Export Functionality -->
+  <script>
+
+    const quickExport =
+      document.getElementById("quickExportLogs");
+
+    if (quickExport) {
+
+      quickExport.addEventListener("click", function (event) {
+
+        event.preventDefault();
+
+        const exportButton =
+          document.getElementById("exportLogs");
+
+        if (exportButton) {
+          exportButton.click();
+        }
+
+      });
+
+    }
+
+  </script>
+
+</body>
 </html>
