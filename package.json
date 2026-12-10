@@ -9,6 +9,8 @@
   "scripts": {
     "dev": "electron .",
     "start": "electron .",
+    "web": "vite --host 127.0.0.1",
+    "web:build": "vite build",
     "build:windows": "electron-builder --win",
     "build:mac": "electron-builder --mac",
     "build:linux": "electron-builder --linux",
@@ -26,7 +28,11 @@
     "@capacitor/android": "^6.0.0",
     "@capacitor/core": "^6.0.0",
     "@capacitor/geolocation": "^6.0.0",
-    "@capacitor/ios": "^6.0.0"
+    "@capacitor/ios": "^6.0.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "vite": "^8.4.2"
   },
   "build": {
     "appId": "com.skycast.app",
