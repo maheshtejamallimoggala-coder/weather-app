@@ -159,6 +159,8 @@
     if (weatherApp) {
       weatherApp.classList.add("is-authenticated");
     }
+
+    window.dispatchEvent(new CustomEvent("skycast:authenticated"));
   }
 
   // =================================
@@ -308,6 +310,8 @@
       if (weatherApp) {
         weatherApp.classList.remove("is-authenticated");
       }
+
+      window.dispatchEvent(new CustomEvent("skycast:loggedout"));
 
       showGatePanel("login");
 

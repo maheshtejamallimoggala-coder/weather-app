@@ -827,6 +827,8 @@
 
   // ==================== CORE: LOAD A LOCATION ====================
   async function loadLocation(location) {
+    if (!isAuthenticated()) return;
+
     setSearchLoading(true);
     hideSearchError();
 
@@ -1127,8 +1129,53 @@
     }
   });
 
+  // ==================== AUTHENTICATION CHECK ====================
+  function isAuthenticated() {
+    const weatherApp = document.getElementById("weatherApp");
+
+    return Boolean(
+      weatherApp && weatherApp.classList.contains("is-authenticated"),
+    );
+  }
+
+  // Remove all weather details from the page (used on logout).
+  function clearWeatherDisplay() {
+    state.currentLocation = null;
+    state.currentWeather = null;
+
+    [
+      dom.weatherLocation,
+      dom.weatherRegion,
+      dom.weatherDateTime,
+      dom.weatherTemp,
+      dom.weatherDesc,
+      dom.weatherQuote,
+      dom.metricFeelsLike,
+      dom.metricHumidity,
+      dom.metricWind,
+      dom.metricWindDir,
+      dom.metricPressure,
+      dom.tipText,
+    ].forEach((element) => {
+      if (element) element.textContent = "";
+    });
+
+    if (dom.weatherIcon) dom.weatherIcon.innerHTML = "";
+    if (dom.forecastList) dom.forecastList.innerHTML = "";
+    if (dom.alertsBody) dom.alertsBody.innerHTML = "";
+    if (dom.alertCount) dom.alertCount.hidden = true;
+  }
+
+  window.addEventListener("skycast:loggedout", clearWeatherDisplay);
+
   // ==================== APPLICATION INITIALIZATION ====================
+  let hasStarted = false;
+
   function init() {
+    if (hasStarted || !isAuthenticated()) return;
+
+    hasStarted = true;
+
     initTheme();
 
     updateGreeting();
@@ -1144,5 +1191,11 @@
     loadLocation(DEFAULT_LOCATION);
   }
 
-  document.addEventListener("DOMContentLoaded", init);
+  function startWhenAuthenticated() {
+    init();
+  }
+
+  document.addEventListener("DOMContentLoaded", startWhenAuthenticated);
+
+  window.addEventListener("skycast:authenticated", startWhenAuthenticated);
 })();
