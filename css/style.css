@@ -1,10 +1,10 @@
 /* ====================================================================
-   SKYCAST — MAIN STYLESHEET
+   SKYCAST â€” MAIN STYLESHEET
    ==================================================================== */
 
 /* ==================== GLOBAL VARIABLES ==================== */
 :root {
-  /* Palette — dusk sky, glass, gold */
+  /* Palette â€” dusk sky, glass, gold */
   --color-bg-fallback-1: #0b1a2b;
   --color-bg-fallback-2: #1c3350;
   --color-bg-fallback-3: #d98a4a;
@@ -305,11 +305,18 @@ p {
 }
 
 /* ==================== APP SHELL ==================== */
+
+/* Keep dashboard hidden until authentication */
 .app-shell {
   position: relative;
   min-height: 100%;
-  display: flex;
+  display: none;
   flex-direction: column;
+}
+
+/* Show dashboard only after successful authentication */
+.app-shell.is-authenticated {
+  display: flex;
 }
 
 main {
